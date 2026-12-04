@@ -6,13 +6,13 @@
 
 **Speak your language. Be heard in theirs. Live.**
 
-[![Stars](https://img.shields.io/github/stars/cybersecpwner/VocalTranslate?style=for-the-badge&logo=github&color=6d5efc&label=Stars)](https://github.com/cybersecpwner/VocalTranslate/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/cybersecpwner/VocalTranslate/total?style=for-the-badge&color=22d3ee&label=Downloads)](https://github.com/cybersecpwner/VocalTranslate/releases)
-[![Release](https://img.shields.io/github/v/release/cybersecpwner/VocalTranslate?style=for-the-badge&color=34d399&label=Latest)](https://github.com/cybersecpwner/VocalTranslate/releases/latest)
+[![Stars](https://img.shields.io/github/stars/cybersecpwnerrr/VocalTranslate?style=for-the-badge&logo=github&color=6d5efc&label=Stars)](https://github.com/cybersecpwnerrr/VocalTranslate/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/cybersecpwnerrr/VocalTranslate/total?style=for-the-badge&color=22d3ee&label=Downloads)](https://github.com/cybersecpwnerrr/VocalTranslate/releases)
+[![Release](https://img.shields.io/github/v/release/cybersecpwnerrr/VocalTranslate?style=for-the-badge&color=34d399&label=Latest)](https://github.com/cybersecpwnerrr/VocalTranslate/releases/latest)
 ![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0d1017?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Free%20to%20use%2C%20no%20mods-lightgrey?style=for-the-badge)
 
-[**Download the installer**](https://github.com/cybersecpwner/VocalTranslate/releases/latest) &nbsp;|&nbsp; [**Website**](https://cybersecpwner.github.io/VocalTranslate/) &nbsp;|&nbsp; [**Report a bug**](https://github.com/cybersecpwner/VocalTranslate/issues)
+[**Download the installer**](https://github.com/cybersecpwnerrr/VocalTranslate/releases/latest) &nbsp;|&nbsp; [**Website**](https://cybersecpwnerrr.github.io/VocalTranslate/) &nbsp;|&nbsp; [**Report a bug**](https://github.com/cybersecpwnerrr/VocalTranslate/issues)
 
 </div>
 
@@ -32,7 +32,7 @@ VocalTranslate listens to your mic, works out which language you are speaking, t
 
 ## Get started in 4 steps
 
-1. Grab the installer from [Releases](https://github.com/cybersecpwner/VocalTranslate/releases/latest).
+1. Grab the installer from [Releases](https://github.com/cybersecpwnerrr/VocalTranslate/releases/latest).
 2. Run it and install **anywhere you like**, on any drive.
 3. Open VocalTranslate, go to **Voice**, paste your API key (or choose **Local** for no key at all).
 4. Press **Start**, then pick **VocalTranslate** (Linux) or **CABLE Output** (Windows) as the microphone in your chat app.
@@ -91,7 +91,7 @@ On launch VocalTranslate checks GitHub for a new release and shows a banner with
 
 ## Star history
 
-[![Star history chart](https://api.star-history.com/svg?repos=cybersecpwner/VocalTranslate&type=Date)](https://star-history.com/#cybersecpwner/VocalTranslate&Date)
+[![Star history chart](https://api.star-history.com/svg?repos=cybersecpwnerrr/VocalTranslate&type=Date)](https://star-history.com/#cybersecpwnerrr/VocalTranslate&Date)
 
 ## Run from source
 
