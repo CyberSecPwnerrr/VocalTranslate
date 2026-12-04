@@ -1,0 +1,35 @@
+{
+  "target_language": "en",
+  "source_language": "auto",
+  "whisper_size": "base",
+  "input_device": "default",
+  "output_device": "auto",
+  "monitor": false,
+  "monitor_device": "default",
+  "voice_provider": "fish",
+  "speak_corrections": true,
+  "check_updates": true,
+  "auto_install_updates": false,
+  "history_limit": 60,
+  "fish": {
+    "api_key": "",
+    "voice_id": "",
+    "model": "s2.1-pro-free"
+  },
+  "elevenlabs": {
+    "api_key": "",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_multilingual_v2"
+  },
+  "openai": {
+    "api_key": "",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4o-mini-tts",
+    "voice": "alloy"
+  },
+  "local": {
+    "model": "auto",
+    "speaker": 0,
+    "speed": 1.0
+  }
+}
