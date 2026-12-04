@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocalTranslate - Speak your language. Be heard in theirs.</title>
+<meta name="description" content="VocalTranslate listens to you, detects your language, translates it on your PC and speaks it through a virtual microphone in the voice you choose.">
+<meta name="theme-color" content="#2b3be0">
+<meta property="og:title" content="VocalTranslate">
+<meta property="og:description" content="Live voice translation with a virtual microphone. Offline recognition and translation, your choice of voice.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#main"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>VocalTranslate</a>
+  <nav aria-label="Main">
+    <a href="#what">What it is</a>
+    <a href="#how">How it works</a>
+    <a href="#inside">Inside</a>
+    <a href="#setup">Setup</a>
+    <a href="#voices">Voices</a>
+    <a href="#github">GitHub</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-sun btn-small" href="https://github.com/cybersecpwner/VocalTranslate/releases/latest" data-download>Download</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>
+      <span class="line"><span>Speak your language.</span></span>
+      <span class="line"><span>Be heard in theirs.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <p>VocalTranslate is a Windows app that listens to your mic, translates what you said on your own PC, and says it back out through a virtual microphone your call or game can use.</p>
+      <div class="actions">
+        <a class="btn btn-sun" href="https://github.com/cybersecpwner/VocalTranslate/releases/latest" data-download>Download for Windows</a>
+        <a class="btn btn-line" href="https://github.com/cybersecpwner/VocalTranslate"><img class="logo invert" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg" alt="">View on GitHub</a>
+      </div>
+    </div>
+
+    <div class="stage" id="demo">
+      <div class="bubble you">
+        <header><span>You say it in</span><strong id="you-lang">Spanish</strong></header>
+        <p id="you-text">Hola, quisiera reservar una mesa para dos.</p>
+      </div>
+      <div class="wire">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="node" id="node"><span id="node-state">Listening</span></div>
+      </div>
+      <div class="bubble them">
+        <header><span>They hear</span><strong>English</strong></header>
+        <p id="them-text">Hello, I would like to book a table for two.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="picker" role="group" aria-label="Choose a sample sentence" id="picker"></div>
+      <div class="tools">
+        <button type="button" class="pill" id="speak">Hear the translation</button>
+        <button type="button" class="pill" id="mic" aria-pressed="false">Move the wave with your mic</button>
+      </div>
+      <p class="hint" id="hint" role="status">This is a preview in your browser. The app does the real listening and translating.</p>
+    </div>
+  </section>
+
+  <div class="ribbons" aria-hidden="true">
+    <div class="ribbon pink"><div class="track" data-words="Hello,Hola,Bonjour,こんにちは,Hallo,Ciao,안녕하세요,Olá,Привет,Merhaba"></div></div>
+    <div class="ribbon sun"><div class="track reverse" data-words="你好,Cześć,नमस्ते,Hej,مرحبا,Hello,Hallo,Bonjour,Hola,Ciao"></div></div>
+  </div>
+
+  <section class="section what" id="what">
+    <h2>So what is VocalTranslate?</h2>
+    <div class="what-grid">
+      <p class="statement">It is a program for Windows that sits between your microphone and the app you talk in. You speak your language, and the app on the other end receives a spoken translation.</p>
+      <div class="compare">
+        <div class="path"><h3>Without it</h3><div class="chain"><span>Your voice</span><i></i><span>Your mic</span><i></i><span>Your call</span></div><p>Your friends hear exactly what you said.</p></div>
+        <div class="path with"><h3>With it</h3><div class="chain"><span>Your voice</span><i></i><span>Your mic</span><i></i><span class="hot">VocalTranslate</span><i></i><span>Virtual mic</span><i></i><span>Your call</span></div><p>Your friends hear it in the language you chose, spoken by the voice you chose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section apps">
+    <div class="split">
+      <div>
+        <h2>If it lets you pick a mic, it works.</h2>
+        <p class="big">There is no plugin and no bot to invite. Choose the VocalTranslate virtual microphone in your app and talk like you always do.</p>
+        <div class="app-list" role="group" aria-label="Preview an app">
+          <button type="button" aria-pressed="true" data-app="Discord" data-place="Voice settings"><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/discord.svg" alt="">Discord</button>
+          <button type="button" aria-pressed="false" data-app="Teams" data-place="Device settings"><span class="letter">T</span>Teams</button>
+          <button type="button" aria-pressed="false" data-app="Zoom" data-place="Audio settings"><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zoom.svg" alt="">Zoom</button>
+          <button type="button" aria-pressed="false" data-app="OBS" data-place="Audio input capture"><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/obsstudio.svg" alt="">OBS</button>
+          <button type="button" aria-pressed="false" data-app="Your game" data-place="Voice chat options"><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/steam.svg" alt="">Games</button>
+        </div>
+      </div>
+      <div class="device" id="device">
+        <p class="device-title"><strong id="device-app">Discord</strong><span id="device-place">Voice settings</span></p>
+        <p class="device-label">Input device</p>
+        <ul>
+          <li>Headset microphone</li>
+          <li>Webcam microphone</li>
+          <li class="chosen">VocalTranslate virtual microphone</li>
+        </ul>
+        <div class="level" id="level"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <h2>One sentence, four stops.</h2>
+    <div class="journey">
+      <ol class="steps">
+        <li class="step active" data-step="0"><b>1</b><h3>Listen</h3><p>Your mic is cut into sentences with a small voice detector. Silence is ignored.</p></li>
+        <li class="step" data-step="1"><b>2</b><h3>Understand</h3><p>Whisper turns speech into text and spots the language. All on your PC.</p></li>
+        <li class="step" data-step="2"><b>3</b><h3>Translate</h3><p>Argos Translate converts it offline. No Google, no rate limits, no account.</p></li>
+        <li class="step" data-step="3"><b>4</b><h3>Speak</h3><p>Your chosen voice talks into a virtual microphone that any app can use.</p></li>
+      </ol>
+      <div class="screen" id="screen" data-view="0" aria-hidden="true">
+        <div class="view v0"><div class="chunks" id="chunks"></div><p>Two sentences found, the pause is dropped</p></div>
+        <div class="view v1"><span class="tag">Spanish detected</span><p class="quote">Nos vemos mañana en la oficina.</p></div>
+        <div class="view v2"><p class="quote struck">Nos vemos mañana en la oficina.</p><p class="quote lit">See you tomorrow at the office.</p></div>
+        <div class="view v3"><div class="speaker"><i></i><i></i><i></i><span></span></div><p>Playing into the virtual microphone</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section inside" id="inside">
+    <h2>Follow one sentence through the program.</h2>
+    <p class="big">Press play, drag the timeline, or pick any stage. This is an illustration of the process, not a recording of the app.</p>
+    <div class="sim" id="sim">
+      <div class="sim-tabs" role="group" aria-label="Stages" id="sim-tabs"></div>
+      <div class="sim-body">
+        <div class="sim-view">
+          <canvas id="sim-canvas" aria-hidden="true"></canvas>
+          <div class="sim-layer" id="sim-layer"></div>
+        </div>
+        <div class="sim-info">
+          <h3 id="sim-title"></h3>
+          <p id="sim-text"></p>
+          <dl>
+            <div><dt>Goes in</dt><dd id="sim-in"></dd></div>
+            <div><dt>Comes out</dt><dd id="sim-out"></dd></div>
+            <div><dt>Runs</dt><dd id="sim-where"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="sim-bar">
+        <button type="button" class="btn btn-sun btn-small" id="sim-play">Pause</button>
+        <input type="range" id="sim-range" min="0" max="1000" value="0" aria-label="Timeline">
+        <button type="button" class="pill" id="sim-speed" aria-pressed="false">Half speed</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section flow" id="flow">
+    <h2>What stays on your PC.</h2>
+    <p class="big">Switch the voice type and watch where your sentence travels.</p>
+    <div class="switch light" role="group" aria-label="Data path">
+      <button type="button" aria-pressed="true" data-path="local">Local voice (Piper)</button>
+      <button type="button" aria-pressed="false" data-path="online">Online voice</button>
+    </div>
+    <div class="map" id="map" data-mode="local">
+      <div class="pc">
+        <p class="zone">Your PC</p>
+        <ol class="route">
+          <li data-n="0"><strong>Microphone</strong><span>your audio</span></li>
+          <li data-n="1"><strong>Voice detector</strong><span>one sentence</span></li>
+          <li data-n="2"><strong>Whisper</strong><span>text and language</span></li>
+          <li data-n="3"><strong>Argos Translate</strong><span>translated text</span></li>
+          <li data-n="4" class="voice-node"><strong id="voice-node">Piper voice</strong><span id="voice-node-sub">speech made here</span></li>
+          <li data-n="5"><strong>Virtual mic</strong><span>ready for your app</span></li>
+        </ol>
+      </div>
+      <div class="cloud" id="cloud">
+        <p class="zone">Internet</p>
+        <strong>Online voice service</strong>
+        <span id="cloud-text">Not used. Nothing is sent.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section setup" id="setup">
+    <h2>From download to first sentence.</h2>
+    <div class="setup-wrap">
+      <ol class="setup-list" id="setup-list">
+        <li><button type="button" aria-pressed="true">Download the installer</button></li>
+        <li><button type="button" aria-pressed="false">Choose where it lives</button></li>
+        <li><button type="button" aria-pressed="false">Let the models download</button></li>
+        <li><button type="button" aria-pressed="false">Pick a voice</button></li>
+        <li><button type="button" aria-pressed="false">Select the virtual mic</button></li>
+        <li><button type="button" aria-pressed="false">Start talking</button></li>
+      </ol>
+      <div class="setup-stage" id="setup-stage">
+        <div class="pane on">
+          <div class="art drop"><span class="file">setup.exe</span><span class="tray"></span></div>
+          <p>Get the installer from the latest release on GitHub. You need Windows 10 or 11, 64-bit, and at least 3 GB of free disk space.</p>
+        </div>
+        <div class="pane">
+          <div class="art checks"><span class="path-field">D:\Apps\VocalTranslate</span><span class="check">Add a desktop shortcut</span><span class="check">Launch at startup</span></div>
+          <p>The installer asks for a folder. The app and its data stay there. The desktop shortcut and launch at startup are your choice.</p>
+        </div>
+        <div class="pane">
+          <div class="art loads"><span>Speech recognition<i></i></span><span>Translation<i></i></span></div>
+          <p>The first run is slower because the speech and translation models download. This happens once, so keep your internet connected for it.</p>
+        </div>
+        <div class="pane">
+          <div class="art chips"><span>Fish Audio</span><span>ElevenLabs</span><span>OpenAI</span><span class="picked">Local (Piper)</span></div>
+          <p>Use the local voice for free and offline, or choose an online service and add your key for it.</p>
+        </div>
+        <div class="pane">
+          <div class="art drop-menu"><span>Headset microphone</span><span>Webcam microphone</span><span class="picked">VocalTranslate virtual microphone</span></div>
+          <p>Open the audio settings in Discord, Teams, Zoom, OBS or your game and choose the VocalTranslate virtual microphone as the input.</p>
+        </div>
+        <div class="pane">
+          <div class="art talk"><span class="say">Hola, ¿me oyes?</span><span class="reply">Hi, can you hear me?</span></div>
+          <p>Speak a full sentence and pause. A card appears for it in the app, and the translation plays into your call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features">
+    <h2>The small things we cared about.</h2>
+    <div class="mosaic">
+      <article class="tile fix">
+        <h3>Wrong language? One click.</h3>
+        <p>Short sentences can fool any detector. Detect again for a second opinion, or pick the real language and hear the corrected sentence.</p>
+        <div class="fixer">
+          <p class="fix-tag" id="fix-tag">Heard as Portuguese</p>
+          <p class="fix-src">Nos vemos manana en la oficina.</p>
+          <p class="fix-out" id="fix-out">We see each other tomorrow in the Oficina.</p>
+          <button type="button" class="btn btn-ink btn-small" id="fix-btn">It was Spanish</button>
+        </div>
+      </article>
+      <article class="tile folder">
+        <h3>Your folder, your drive</h3>
+        <p>The installer lets you choose where it goes. The app and all its data stay in that folder.</p>
+        <pre aria-hidden="true">D:\Apps\VocalTranslate
+  the app
+  speech models
+  your settings</pre>
+      </article>
+      <article class="tile private">
+        <h3>Private by design</h3>
+        <p>Recognition and translation never leave your computer.</p>
+        <div class="switch" role="group" aria-label="Voice type">
+          <button type="button" aria-pressed="true" data-voice="local">Local voice</button>
+          <button type="button" aria-pressed="false" data-voice="online">Online voice</button>
+        </div>
+        <p class="leaves" id="leaves" role="status">Nothing leaves your PC.</p>
+      </article>
+      <article class="tile count">
+        <p class="numbers"><span data-count="40">40</span>+</p>
+        <h3>languages you can talk in</h3>
+        <p>Translate into <span data-count="28">28</span> of them. Models download once.</p>
+      </article>
+      <article class="tile update">
+        <h3>Stays up to date</h3>
+        <p>It checks for new versions, shows a banner and can install them for you. Upcoming versions are listed in the app.</p>
+      </article>
+      <article class="tile quick">
+        <h3>Modern and quick</h3>
+        <p>A clean dark interface, a live microphone level, and a card for every sentence you say.</p>
+        <div class="level" id="level2"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section voices" id="voices">
+    <h2>Pick who does the talking.</h2>
+    <div class="voice-wrap">
+      <div class="voice-list" role="group" aria-label="Voices">
+        <button type="button" aria-pressed="true" data-i="0"><span class="letter">F</span>Fish Audio</button>
+        <button type="button" aria-pressed="false" data-i="1"><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/elevenlabs.svg" alt="">ElevenLabs</button>
+        <button type="button" aria-pressed="false" data-i="2"><img class="logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg" alt="">OpenAI or compatible</button>
+        <button type="button" aria-pressed="false" data-i="3"><span class="letter">P</span>Local (Piper)</button>
+      </div>
+      <div class="voice-card" aria-live="polite">
+        <p class="voice-good" id="voice-good">Custom and cloned voices, fast</p>
+        <dl>
+          <div><dt>Needs internet</dt><dd id="voice-net">Yes</dd></div>
+          <div><dt>Needs a key</dt><dd id="voice-key">Yes</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section github" id="github">
+    <div class="gh-head">
+      <img class="logo invert gh-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/github.svg" alt="GitHub">
+      <h2>Built in the open on GitHub.</h2>
+      <a class="repo-link" href="https://github.com/cybersecpwner/VocalTranslate">cybersecpwner/VocalTranslate</a>
+    </div>
+    <p class="gh-note" id="gh-note" role="status">Loading live data from GitHub.</p>
+    <dl class="gh-stats">
+      <div><dt>Stars</dt><dd id="stat-stars">-</dd></div>
+      <div><dt>Downloads</dt><dd id="stat-downloads">-</dd></div>
+      <div><dt>Latest version</dt><dd id="stat-version">-</dd></div>
+      <div><dt>Open issues</dt><dd id="stat-issues">-</dd></div>
+    </dl>
+    <div class="gh-grid">
+      <article class="panel wide">
+        <h3>Downloads per release</h3>
+        <ul class="releases" id="releases"><li class="empty">Releases will show here.</li></ul>
+      </article>
+      <article class="panel">
+        <h3>What's coming</h3>
+        <ol class="roadmap" id="roadmap"></ol>
+      </article>
+      <article class="panel wide">
+        <h3>Latest commits</h3>
+        <ul class="commits" id="commits"><li class="empty">Commits will show here.</li></ul>
+      </article>
+      <article class="panel">
+        <h3>Made by</h3>
+        <ul class="people" id="people">
+          <li><a href="https://github.com/cybersecpwner">cybersecpwner</a></li>
+          <li><span>Xx_grandmagaming2008_xX</span></li>
+        </ul>
+        <h3 class="sep">Languages in the code</h3>
+        <div class="langbar" id="langbar"></div>
+        <ul class="legend" id="legend"><li class="empty">Waiting for GitHub.</li></ul>
+      </article>
+      <article class="panel full">
+        <h3>Star history</h3>
+        <a class="chart" href="https://star-history.com/#cybersecpwner/VocalTranslate&amp;Date">
+          <img id="stars-chart" src="https://api.star-history.com/svg?repos=cybersecpwner/VocalTranslate&amp;type=Date" alt="Star history chart for VocalTranslate" loading="lazy">
+        </a>
+      </article>
+    </div>
+    <div class="gh-actions">
+      <a class="btn btn-sun" href="https://github.com/cybersecpwner/VocalTranslate">Star the repository</a>
+      <a class="btn btn-line" href="https://github.com/cybersecpwner/VocalTranslate/issues">Report a problem</a>
+      <a class="btn btn-line" href="https://github.com/cybersecpwner/VocalTranslate/releases">All releases</a>
+    </div>
+  </section>
+
+  <section class="section specs" id="specs">
+    <h2>Will your PC run it?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Minimum</th><th scope="col">Recommended</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">System</th><td>Windows 10 64-bit</td><td>Windows 11 64-bit</td></tr>
+          <tr><th scope="row">Processor</th><td>4 threads</td><td>6 threads or more</td></tr>
+          <tr><th scope="row">Memory</th><td>8 GB</td><td>16 GB</td></tr>
+          <tr><th scope="row">Free disk</th><td>3 GB</td><td>6 GB</td></tr>
+          <tr><th scope="row">Audio</th><td>Any microphone</td><td>Headset</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="faq-side">
+      <h2>Questions people ask.</h2>
+      <label for="faq-search">Search the answers</label>
+      <input type="search" id="faq-search" placeholder="Try: microphone, offline, key">
+      <div class="faq-cats" role="group" aria-label="Topics">
+        <button type="button" aria-pressed="true" data-cat="all">Everything</button>
+        <button type="button" aria-pressed="false" data-cat="basics">Basics</button>
+        <button type="button" aria-pressed="false" data-cat="setup">Setup</button>
+        <button type="button" aria-pressed="false" data-cat="privacy">Privacy and voices</button>
+        <button type="button" aria-pressed="false" data-cat="help">Troubleshooting</button>
+        <button type="button" aria-pressed="false" data-cat="project">The project</button>
+      </div>
+      <p class="faq-count" id="faq-count" role="status"></p>
+    </div>
+    <div>
+      <div class="faq-group" data-group="basics">
+        <h3>Basics</h3>
+        <details><summary>What does VocalTranslate do?</summary><p>It listens to your microphone, detects your language, translates each sentence on your PC and speaks the translation into a virtual microphone.</p></details>
+        <details><summary>What is a virtual microphone?</summary><p>It is a microphone that exists only in software. Your call or game treats it like any other mic, but the sound comes from VocalTranslate.</p></details>
+        <details><summary>Which apps can I use it with?</summary><p>Apps that let you choose a microphone, such as Discord, Teams, Zoom, OBS and in-game voice chat.</p></details>
+        <details><summary>Does it translate what other people say to me?</summary><p>VocalTranslate is built around your microphone: it translates what you say so others can hear it.</p></details>
+        <details><summary>Which languages work?</summary><p>You can talk in more than 40 languages and translate into 28 of them.</p></details>
+        <details><summary>Is there a Mac, Linux or phone version?</summary><p>The listed requirements are Windows 10 or 11, 64-bit. No other versions are listed.</p></details>
+      </div>
+      <div class="faq-group" data-group="setup">
+        <h3>Setup</h3>
+        <details><summary>What PC do I need?</summary><p>At minimum: Windows 10 64-bit, 4 CPU threads, 8 GB of memory, 3 GB of free disk and any microphone. We recommend Windows 11, 6 threads or more, 16 GB, 6 GB and a headset.</p></details>
+        <details><summary>Can I install it on another drive?</summary><p>Yes. The installer lets you choose the folder, and the app and its data stay in it.</p></details>
+        <details><summary>Why is the first run slow?</summary><p>The speech and translation models download once. After that, recognition and translation run locally.</p></details>
+        <details><summary>Can it start with Windows?</summary><p>Yes. The installer offers launch at startup, and a desktop shortcut.</p></details>
+        <details><summary>How do updates work?</summary><p>The app checks for new versions, shows a banner and can install them for you.</p></details>
+      </div>
+      <div class="faq-group" data-group="privacy">
+        <h3>Privacy and voices</h3>
+        <details><summary>Does my voice get uploaded?</summary><p>No. Recognition and translation run on your PC. Only the translated sentence is sent to the online voice you pick. The local voice sends nothing.</p></details>
+        <details><summary>Can I use it offline, without internet?</summary><p>After the models have downloaded, recognition, translation and the local Piper voice work on your PC. Online voices and update checks need a connection, and so does your call.</p></details>
+        <details><summary>Which voices can I pick?</summary><p>Fish Audio, ElevenLabs, OpenAI or a compatible server, and the local Piper voice.</p></details>
+        <details><summary>Do I need an API key?</summary><p>Only for online voices. The local voice needs no key.</p></details>
+        <details><summary>Can I use a cloned or custom voice?</summary><p>Fish Audio supports custom and cloned voices. Only clone a voice you have permission to use.</p></details>
+        <details><summary>Can I use my own speech server?</summary><p>The OpenAI option also works with compatible servers, including self-hosted ones.</p></details>
+      </div>
+      <div class="faq-group" data-group="help">
+        <h3>Troubleshooting</h3>
+        <details><summary>It picked the wrong language. What now?</summary><p>Use the wrong language option on that sentence. Detect again for a second opinion, or choose the real language yourself and hear the corrected version.</p></details>
+        <details><summary>The other side can't hear me. What should I check?</summary><p>Check that the app you're talking in uses the VocalTranslate virtual microphone as its input. If it isn't listed, restart that app. Also check that VocalTranslate is running and hearing your mic.</p></details>
+        <details><summary>Why is there a pause before the translation?</summary><p>It works sentence by sentence: you finish speaking, then it recognises, translates and speaks. A slower CPU or a slow connection to an online voice adds to the wait.</p></details>
+        <details><summary>It cuts my sentences oddly. Any tips?</summary><p>Speak in full sentences, pause briefly between them, and keep the mic close. A headset helps in noisy rooms.</p></details>
+        <details><summary>Where do I report a bug?</summary><p>Open an issue on the GitHub repository and describe what you did, what you expected and what happened.</p></details>
+      </div>
+      <div class="faq-group" data-group="project">
+        <h3>The project</h3>
+        <details><summary>Do I need to pay?</summary><p>The app is free. Online voice services have their own pricing and limits.</p></details>
+        <details><summary>Is there push-to-talk?</summary><p>A push-to-talk hotkey is planned for version 1.1.0.</p></details>
+        <details><summary>What else is planned?</summary><p>More local voices in version 1.2.0, and a faster sentence start with streaming speech in version 1.3.0. These are plans without dates.</p></details>
+        <details><summary>Can I modify or fork it?</summary><p>No. You can use it and show it, but not change or fork it. The LICENSE file has the details.</p></details>
+        <details><summary>Who makes it?</summary><p>cybersecpwner and Xx_grandmagaming2008_xX.</p></details>
+      </div>
+      <p class="faq-none" id="faq-none" hidden>No answer matches that. Try a shorter word, or <a href="https://github.com/cybersecpwner/VocalTranslate/issues">ask on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <h2>Say something. Anyone can answer.</h2>
+    <p>Free to use. The installer lets you choose the folder, add a desktop shortcut and launch at startup.</p>
+    <a class="btn btn-ink btn-big" href="https://github.com/cybersecpwner/VocalTranslate/releases/latest" data-download>Download the installer</a>
+    <p class="fine">Windows 10 or 11, 64-bit. <span id="download-note"></span></p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <strong>cybersecpwner</strong> and <strong>Xx_grandmagaming2008_xX</strong></p>
+  <p>Free to use and show. No modifications, no forks. <a href="https://github.com/cybersecpwner/VocalTranslate/blob/main/LICENSE">Read the license</a></p>
+  <p class="giant" aria-hidden="true">VocalTranslate</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
