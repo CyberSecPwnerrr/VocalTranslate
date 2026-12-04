@@ -1,5 +1,0 @@
-sherpa-onnx
-sounddevice
-numpy
-requests
-deep-translator
