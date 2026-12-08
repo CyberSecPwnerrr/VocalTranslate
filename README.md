@@ -12,7 +12,7 @@
 ![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0b0c0f?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Free%20to%20use%2C%20no%20mods-lightgrey?style=for-the-badge)
 
-[**Download the installer**](https://github.com/cybersecpwnerrr/VocalTranslate/releases/latest) &nbsp;|&nbsp; [**Website**](https://cybersecpwnerrr.github.io/VocalTranslate/) &nbsp;|&nbsp; [**Report a bug**](https://github.com/cybersecpwnerrr/VocalTranslate/issues)
+[**Download the installer**](https://github.com/cybersecpwnerrr/VocalTranslate/releases/latest) &nbsp;|&nbsp; [**Website**](https://cybersecpwnerrr.github.io/VocalTranslate/web) &nbsp;|&nbsp; [**Report a bug**](https://github.com/cybersecpwnerrr/VocalTranslate/issues)
 
 </div>
 
