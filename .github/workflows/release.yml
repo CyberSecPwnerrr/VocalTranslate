@@ -1,0 +1,49 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller pillow
+
+      - name: Stamp version
+        shell: bash
+        run: python tools/set_version.py "${GITHUB_REF_NAME}"
+
+      - name: Generate assets
+        run: python tools/make_assets.py
+
+      - name: Build app
+        run: python -m PyInstaller --noconfirm VocalTranslate.spec
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "//DMyAppVersion=${VERSION}" "installer/VocalTranslate.iss"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer/Output/VocalTranslate-Setup-*.exe
+          generate_release_notes: true

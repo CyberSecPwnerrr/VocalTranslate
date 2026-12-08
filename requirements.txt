@@ -1,0 +1,12 @@
+PyQt6>=6.6
+sherpa-onnx>=1.10.30
+sounddevice>=0.4.6
+numpy>=1.24
+requests>=2.31
+argostranslate>=1.9
+faster-whisper>=1.0
+ctranslate2>=4.0
+sentencepiece>=0.2
+wtpsplit-lite>=0.1
+pynput>=1.7
+pyaudiowpatch>=0.2.12; sys_platform == "win32"

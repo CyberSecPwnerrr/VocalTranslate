@@ -1,0 +1,91 @@
+VocalTranslate License
+Source-available. Free to use and show. No modification, no forks.
+
+Copyright (c) 2026 cybersecpwner and Xx_grandmagaming2008_xX.
+All rights reserved except for the rights granted below.
+
+IMPORTANT: THIS IS NOT THE MIT LICENSE. The MIT license lets everyone
+modify, fork and resell software, which is the opposite of what the
+authors want for VocalTranslate. This license is a custom one written
+for that purpose. If you need other terms, ask the authors first.
+
+1. WHAT YOU MAY DO
+
+   a. Download, install and run VocalTranslate, for personal, educational
+      or commercial use, at no charge.
+
+   b. Read the source code.
+
+   c. Show it. You may publish screenshots, videos, streams, reviews,
+      articles and live demonstrations of VocalTranslate, monetized or not.
+
+   d. Share the official, unmodified release files (the installer and the
+      source archive exactly as published by the authors), as long as this
+      license, all notices and the author credits stay with them and you
+      do not charge for them.
+
+2. WHAT YOU MAY NOT DO
+
+   a. Modify, adapt, patch, translate, decompile or otherwise change the
+      software, in whole or in part.
+
+   b. Fork the repository, or copy the source code into another repository,
+      package, product or hosting service in order to develop, publish or
+      distribute a separate version.
+
+   c. Create derivative works, or include any part of the software in
+      another work.
+
+   d. Remove, hide or change the name VocalTranslate, the author credits,
+      or any copyright or license notice, or present the software or any
+      part of it as your own work.
+
+   e. Sell, rent, sublicense or bundle the software with a paid product.
+
+   f. Reverse engineer the software, except where the law says this cannot
+      be forbidden.
+
+3. YOUR OWN DATA AND SETTINGS
+
+   Entering your own API keys, choosing voices or languages, and using the
+   settings the software offers is normal use and is not modification.
+   Models and files the software downloads at your request stay under their
+   own licenses.
+
+4. THIRD-PARTY COMPONENTS
+
+   VocalTranslate relies on other open source and third-party software and
+   services, such as Qt, sherpa-onnx, Whisper models, Argos Translate,
+   Piper voices, Fish Audio, ElevenLabs and VB-Audio Virtual Cable. They
+   are covered by their own licenses and terms, not by this one. You are
+   responsible for following them.
+
+5. FEEDBACK
+
+   Bug reports and suggestions are welcome through the issue tracker.
+   By sending feedback you allow the authors to use it freely, without
+   payment or credit.
+
+6. TERMINATION
+
+   If you break this license, your rights under it end automatically. You
+   must then stop using and delete all copies of the software.
+
+7. NO WARRANTY
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+8. LIMITATION OF LIABILITY
+
+   IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+9. YOUR RESPONSIBILITY
+
+   Use VocalTranslate lawfully. Do not use it to impersonate people without
+   their consent, to deceive others in a harmful way, or to break the terms
+   of the services you connect it to.

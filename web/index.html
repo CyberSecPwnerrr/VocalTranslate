@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocalTranslate - Speak your language. Be heard in theirs.</title>
+<meta name="description" content="VocalTranslate listens to you, detects your language, translates it on your PC and speaks it through a virtual microphone in the voice you choose.">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:title" content="VocalTranslate">
+<meta property="og:description" content="Live voice translation with a virtual microphone. Offline recognition and translation, your choice of voice.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="icon.png" alt="" width="32" height="32"><span>VocalTranslate</span></a>
+  <nav>
+    <a href="#demo">Demo</a>
+    <a href="#how">How it works</a>
+    <a href="#voices">Voices</a>
+    <a href="#specs">Specs</a>
+    <a class="btn small" href="#download" data-download>Download</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Live voice translation for Windows</p>
+    <h1>Speak your language.<br><span class="grad">Be heard in theirs.</span></h1>
+    <p class="lead">VocalTranslate listens to your mic, works out the language, translates it on your own PC and says it through a virtual microphone. Pick that mic in Discord, Teams, Zoom, OBS or a game.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/cybersecpwner/VocalTranslate/releases/latest" data-download>Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/cybersecpwner/VocalTranslate">View on GitHub</a>
+    </div>
+    <ul class="stats">
+      <li><strong id="stat-stars">-</strong><span>GitHub stars</span></li>
+      <li><strong id="stat-downloads">-</strong><span>Downloads</span></li>
+      <li><strong id="stat-version">-</strong><span>Latest version</span></li>
+    </ul>
+  </section>
+
+  <section id="demo" class="section">
+    <h2>See it work</h2>
+    <p class="sub">A looping demo of what happens when you talk. The last sentence shows the one click language fix.</p>
+    <div class="window" aria-live="off">
+      <div class="window-bar"><i></i><i></i><i></i><span>VocalTranslate</span></div>
+      <div class="window-body">
+        <div class="meter"><span id="mic-label">Microphone</span><div class="bars" id="mic-bars"></div></div>
+        <div id="feed" class="feed"></div>
+        <div class="meter out"><span>Virtual microphone</span><div class="bars" id="out-bars"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2>How it works</h2>
+    <div class="grid four">
+      <article class="card"><b>1</b><h3>Listen</h3><p>Your mic is cut at the small pauses. You never have to stop talking.</p></article>
+      <article class="card"><b>2</b><h3>Understand</h3><p>Whisper turns speech into text and spots the language, and a small model finds where each sentence ends. All on your PC.</p></article>
+      <article class="card"><b>3</b><h3>Translate</h3><p>Argos or NLLB translate each finished sentence offline while you carry on. No Google, no rate limits.</p></article>
+      <article class="card"><b>4</b><h3>Speak</h3><p>Your voice of choice talks into a virtual microphone, a second or two behind you, not after you finish.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Built to be easy</h2>
+    <div class="grid three">
+      <article class="card"><h3>Fix the language in one click</h3><p>Wrong guess? Detect again for a second opinion, or pick the real language yourself and hear the corrected sentence.</p></article>
+      <article class="card"><h3>Your folder, your drive</h3><p>The installer lets you choose where it goes. The app and all its data stay in that folder.</p></article>
+      <article class="card"><h3>Stays up to date</h3><p>It checks for new versions, shows a banner and can install them for you. Upcoming versions are listed in the app.</p></article>
+      <article class="card"><h3>You choose what to download</h3><p>Nothing is fetched until you say so. Pick only the models and languages you want.</p></article>
+      <article class="card"><h3>Private by design</h3><p>Recognition and translation never leave your computer. Only the finished sentence goes to the voice you pick, or nothing with the local voice.</p></article>
+      <article class="card"><h3>28 languages out, 40+ in</h3><p>Talk in almost any language and translate into 28 of them. Models download once.</p></article>
+      <article class="card"><h3>Second speaker and voice changer</h3><p>Translate other people from Discord or a call into your language, or just change your voice with Fish Audio and push to talk.</p></article>
+      <article class="card"><h3>Pick your engines</h3><p>sherpa-onnx or CTranslate2 for speech, Argos or NLLB for translation. Light, Balanced and Quality presets.</p></article>
+    </div>
+  </section>
+
+  <section id="voices" class="section">
+    <h2>Pick your voice</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Voice</th><th>Internet</th><th>Key</th><th>Good for</th></tr></thead>
+        <tbody>
+          <tr><td>Fish Audio</td><td>Yes</td><td>Yes</td><td>Custom and cloned voices, fast</td></tr>
+          <tr><td>ElevenLabs</td><td>Yes</td><td>Yes</td><td>Very natural voices</td></tr>
+          <tr><td>OpenAI or compatible</td><td>Yes</td><td>Yes</td><td>Simple setup, self-hosted servers too</td></tr>
+          <tr><td>Local (Piper)</td><td>No</td><td>No</td><td>Privacy, offline use, zero cost</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="specs" class="section">
+    <h2>Minimum specs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Minimum</th><th>Recommended</th></tr></thead>
+        <tbody>
+          <tr><td>OS</td><td>Windows 10 64-bit</td><td>Windows 11 64-bit</td></tr>
+          <tr><td>CPU</td><td>4 threads</td><td>6 threads or more</td></tr>
+          <tr><td>Memory</td><td>8 GB</td><td>16 GB</td></tr>
+          <tr><td>Free disk</td><td>3 GB</td><td>6 GB</td></tr>
+          <tr><td>Audio</td><td>Any microphone</td><td>Headset</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Star history</h2>
+    <a href="https://star-history.com/#cybersecpwner/VocalTranslate&Date" class="chart">
+      <img src="https://api.star-history.com/svg?repos=cybersecpwner/VocalTranslate&type=Date" alt="Star history chart for VocalTranslate" loading="lazy">
+    </a>
+  </section>
+
+  <section id="download" class="section final">
+    <h2>Get VocalTranslate</h2>
+    <p class="sub">Free to use. Installer lets you choose the folder, add a desktop shortcut and launch at startup.</p>
+    <a class="btn big" href="https://github.com/cybersecpwner/VocalTranslate/releases/latest" data-download>Download the installer</a>
+    <p class="fine">Windows 10 or 11, 64-bit. <span id="download-note"></span></p>
+  </section>
+
+  <section class="section faq">
+    <h2>Quick answers</h2>
+    <details><summary>Does my voice get uploaded?</summary><p>No. Recognition and translation run on your PC. Only the translated sentence is sent to the online voice you pick. The local voice sends nothing.</p></details>
+    <details><summary>Do I need to pay?</summary><p>The app is free. Online voice services have their own pricing and limits.</p></details>
+    <details><summary>Why is the first run slow?</summary><p>The speech and translation models download once. After that it is all local.</p></details>
+    <details><summary>Can I modify or fork it?</summary><p>No. You can use it and show it, but not change or fork it. The LICENSE file has the details.</p></details>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <strong>cybersecpwner</strong> and <strong>Xx_grandmagaming2008_xX</strong></p>
+  <p class="fine">Free to use and show. No modifications, no forks. <a href="https://github.com/cybersecpwner/VocalTranslate/blob/main/LICENSE">Read the license</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

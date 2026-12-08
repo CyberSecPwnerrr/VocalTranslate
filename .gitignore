@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+build/
+dist/
+installer/Output/
+*.spec.bak
+.venv/
+venv/
+.idea/
+.vscode/
+settings.json
