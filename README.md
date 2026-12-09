@@ -6,8 +6,8 @@
 
 **Talk in your language. They hear theirs while you are still talking.**
 
-[![Stars](https://img.shields.io/github/stars/cybersecpwner/VocalTranslate?style=for-the-badge&logo=github&color=c8f25a&label=Stars)](https://github.com/cybersecpwnerrr/VocalTranslate/stargazers)
-[![Downloads](https://img.shields.io/github/downloads/cybersecpwner/VocalTranslate/total?style=for-the-badge&color=8b919c&label=Downloads)](https://github.com/cybersecpwnerrr/VocalTranslate/releases)
+[![Stars](https://img.shields.io/github/stars/cybersecpwnerrr/VocalTranslate?style=for-the-badge&logo=github&color=c8f25a&label=Stars)](https://github.com/cybersecpwnerrr/VocalTranslate/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/cybersecpwnerrr/VocalTranslate/total?style=for-the-badge&color=8b919c&label=Downloads)](https://github.com/cybersecpwnerrr/VocalTranslate/releases)
 [![Release](https://img.shields.io/github/v/release/cybersecpwnerrr/VocalTranslate?style=for-the-badge&color=eceef1&label=Latest)](https://github.com/cybersecpwnerrr/VocalTranslate/releases/latest)
 ![Platform](https://img.shields.io/badge/Windows-10%20%7C%2011-0b0c0f?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Free%20to%20use%2C%20no%20mods-lightgrey?style=for-the-badge)
